@@ -590,6 +590,24 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   animation: pulse 2s infinite;
   flex-shrink: 0;
 }
+.completed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(0, 229, 200, .1);
+  border: 1px solid rgba(0, 229, 200, .32);
+  color: #00e5c8;
+  padding: .2rem .65rem;
+  border-radius: 100px;
+  font-size: .65rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.completed-dot {
+  font-size: .65rem;
+  color: #00e5c8;
+}
 
 .project-title {
   font-family: var(--ff-display);

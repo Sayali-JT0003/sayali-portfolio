@@ -6,13 +6,14 @@ import "./App.css";
 
 const skills = [
   { group: "Frontend",   items: ["HTML", "CSS", "JavaScript", "Bootstrap5", "React"] },
-  { group: "Backend",    items: ["PHP", "Laravel 9", "MySQL", "MongoDB"] },
-  { group: "Tools",      items: ["Git", "GitHub", "VS Code", "Xampp", "Postman"] },
-  { group: "AI Tools",   items: ["ChatGPT", "Claude AI", "DeepSeek", "Perplexity"] },
-  { group: "Soft Skills", items: ["Communication", "Presentation", "Team Collaboration"] },
+  { group: "Backend",    items: ["PHP", "Laravel 9", "MySQL", "MongoDB", "Node.js"] },
+  { group: "Tools",      items: ["Git", "GitHub", "VS Code", "Xampp", "Postman", "Docker"] },
+  { group: "AI Tools",   items: ["ChatGPT", "Claude AI", "DeepSeek", "Gemini"] },
+  { group: "Soft Skills", items: ["Communication", "Problem Solving", "Presentation", "Team Collaboration"] },
+  { group: "Deployment", items: ["AWS", "cPanel", "BigRock", "Netlify"] },
 ];
 
-const learningItems = new Set(["React", "MongoDB"]);
+const learningItems = new Set(["React", "MongoDB", "Node.js"]);
 
 const projects = [
   {
@@ -33,23 +34,6 @@ const projects = [
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap5", "JS"],
   },
   {
-    id: 1,
-    title: "Wise Homes Website",
-    period: "Aug 2024 – Present",
-    ongoing: true,
-    url: "https://wisehome.in/",
-    tag: "Real Estate",
-    color: "#00e5c8",
-    description:
-      "Real estate booking inquiry platform showcasing available flats with online booking capabilities.",
-    bullets: [
-      "Responsive UI for browsing, inquiring, and booking flats",
-      "Admin panel for managing listings and customer inquiries",
-      "Integrated flat management and customer request handling",
-    ],
-    tech: ["Laravel", "HTML", "CSS", "PHP", "MySQL", "Bootstrap5", "JavaScript"],
-  },
-  {
     id: 4,
     title: "Wise Partner Club",
     period: "Feb 2026 – Present",
@@ -67,21 +51,38 @@ const projects = [
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap5", "JavaScript"],
   },
   {
-    id: 5,
-    title: "Saarathi Healthcare",
-    period: "Apr 2025 – Jun 2025",
+    id: 6,
+    title: "Devise Design",
+    period: "Apr 2026 – May 2026",
     ongoing: false,
-    url: "https://e4upap.saarathiprojects.com/",
-    tag: "Healthcare",
-    color: "#80ffdb",
+    url: "https://devise.co.in/",
+    tag: "Architecture",
+    color: "#f472b6",
     description:
-      "Healthcare platform for patient vial purchase requests with role-based approvals and real-time status tracking.",
+      "A modern and responsive corporate website developed for Devise Design, showcasing architecture services, urban planning expertise, and a diverse portfolio of residential and commercial projects.",
     bullets: [
-      "Patient vial request system with admin/counsellor approval flows",
-      "Role-based access for tracking and delivery updates",
-      "Detailed reports for order history and performance analytics",
+      "Architecture services and design solutions",
+      "Team, contact, and company profile pages with project showcase",
+      "Responsive UI with home, portfolio, services, and contact sections",
     ],
-    tech: ["Laravel", "PHP", "MySQL", "Bootstrap5", "JavaScript"],
+    tech: ["React", "HTML", "CSS", "JavaScript"],
+  },
+  {
+    id: 1,
+    title: "Wise Homes Website",
+    period: "Aug 2025 – Apr 2026",
+    ongoing: false,
+    url: "https://wisehome.in/",
+    tag: "Real Estate",
+    color: "#00e5c8",
+    description:
+      "Real estate booking inquiry platform showcasing available flats with online booking capabilities.",
+    bullets: [
+      "Responsive UI for browsing, inquiring, and booking flats",
+      "Admin panel for managing listings and customer inquiries",
+      "Integrated flat management and customer request handling",
+    ],
+    tech: ["Laravel", "HTML", "CSS", "PHP", "MySQL", "Bootstrap5", "JavaScript"],
   },
   {
     id: 3,
@@ -99,6 +100,23 @@ const projects = [
       "Dynamic society site creation with member document portal",
     ],
     tech: ["Laravel", "PHP", "MySQL", "Bootstrap5", "Git"],
+  },
+  {
+    id: 5,
+    title: "Saarathi Healthcare",
+    period: "Apr 2025 – Jun 2025",
+    ongoing: false,
+    url: "https://e4upap.saarathiprojects.com/",
+    tag: "Healthcare",
+    color: "#80ffdb",
+    description:
+      "Healthcare platform for patient vial purchase requests with role-based approvals and real-time status tracking.",
+    bullets: [
+      "Patient vial request system with admin/counsellor approval flows",
+      "Role-based access for tracking and delivery updates",
+      "Detailed reports for order history and performance analytics",
+    ],
+    tech: ["Laravel", "PHP", "MySQL", "Bootstrap5", "JavaScript"],
   },
 ];
 
@@ -601,14 +619,19 @@ function ProjectCard({ project, index }) {
           >
             {project.tag}
           </span>
-          {project.ongoing && (
+          {project.ongoing ? (
             <span className="ongoing-badge">
               <span className="ongoing-dot" />
               Ongoing
             </span>
+          ) : (
+            <span className="completed-badge">
+              <span className="completed-dot">✓</span>
+              Completed
+            </span>
           )}
         </div>
-        <span className="project-period">{project.period}</span>
+        {/* period removed */}
       </div>
       <h3 className="project-title" style={{ color: project.color }}>{project.title}</h3>
       <p className="project-desc">{project.description}</p>
