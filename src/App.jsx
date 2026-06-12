@@ -824,7 +824,7 @@ function Footer() {
   return (
     <footer className="footer">
       <span>Designed & Built by <strong>Sayali Thombare</strong></span>
-      <span className="footer-year">© Copyright {new Date().getFullYear()}</span>
+      <span className="footer-year">© {new Date().getFullYear()} Sayali Thombare. All Rights Reserved.</span>
     </footer>
   );
 }
