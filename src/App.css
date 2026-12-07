@@ -32,6 +32,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max: 1180px;
   --nav-h: 76px;
+  --boot: 1.5s; /* hero entrance waits for the boot loader */
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -154,7 +155,7 @@ em.grad { font-style: normal; font-weight: 800; }
 }
 .reveal.is-in { opacity: 1; transform: none; }
 /* Hero entrance: transform-only (no opacity) so text is visible on first paint → fast LCP */
-.anim { animation: rise 0.7s var(--ease) var(--d, 0ms) both; }
+.anim { animation: rise 0.8s var(--ease) calc(var(--boot) + var(--d, 0ms)) both; }
 @keyframes rise { from { transform: translate3d(0, 18px, 0); } to { transform: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -312,7 +313,7 @@ em.grad { font-style: normal; font-weight: 800; }
   font-family: var(--ff-mono); font-size: clamp(0.72rem, 1.05vw, 0.9rem); line-height: 1.85; color: #cbd5e1;
   font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0;
 }
-.editor__line { display: flex; white-space: pre; animation: codeIn 0.5s var(--ease) calc(300ms + var(--i) * 70ms) backwards; }
+.editor__line { display: flex; white-space: pre; animation: codeIn 0.5s var(--ease) calc(var(--boot) + 300ms + var(--i) * 70ms) backwards; }
 @keyframes codeIn { from { opacity: 0; transform: translate3d(-10px, 0, 0); } }
 .editor__ln { width: 2.2rem; flex-shrink: 0; padding-right: 1rem; text-align: right; color: #475569; }
 .editor__code code { font: inherit; }
@@ -849,6 +850,41 @@ body { padding-bottom: 34px; }
   html { scroll-behavior: auto; }
   .reveal, .tiles:not(.is-in) .tile { opacity: 1; transform: none; }
 }
+
+/* ── VS Code-style cursor (mouse devices only, see <CodeCursor />) ─────────── */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cur-dot, .cur-ring {
+  position: fixed; left: 0; top: 0; z-index: 10000; pointer-events: none;
+  opacity: 0; transition: opacity 0.25s; will-change: transform;
+}
+html.cursor-on .cur-dot, html.cursor-on .cur-ring { opacity: 1; }
+.cur-dot::before {
+  content: ""; position: absolute; left: -1px; top: -11px; width: 2px; height: 22px; border-radius: 2px;
+  background: var(--teal); box-shadow: 0 0 10px var(--teal), 0 0 2px var(--teal);
+  transition: width 0.2s, height 0.2s, left 0.2s, top 0.2s, border-radius 0.2s, background 0.2s;
+}
+.cur-ring::before {
+  content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 9px;
+  border: 1.5px solid rgba(34, 211, 238, 0.55);
+  transition: all 0.35s var(--ease);
+}
+.cur-ring::after { /* tiny "</>" tag that rides along with the ring */
+  content: "</>"; position: absolute; left: 16px; top: 14px;
+  font-family: var(--ff-mono); font-size: 9px; font-weight: 700; color: var(--teal); opacity: 0.75;
+  transition: opacity 0.25s;
+}
+/* over text: blinking I-beam caret, like typing in the editor */
+html[data-cursor="text"] .cur-dot::before { height: 26px; top: -13px; animation: blink 1s steps(1) infinite; }
+html[data-cursor="text"] .cur-ring::before { width: 8px; height: 8px; left: -4px; top: -4px; opacity: 0; }
+html[data-cursor="text"] .cur-ring::after { opacity: 0; }
+/* over links / buttons: dot + glowing violet ring */
+html[data-cursor="link"] .cur-dot::before { width: 6px; height: 6px; left: -3px; top: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; }
+html[data-cursor="link"] .cur-ring::before {
+  width: 54px; height: 54px; left: -27px; top: -27px; border-radius: 50%;
+  border-color: var(--violet); background: rgba(167, 139, 250, 0.1); box-shadow: 0 0 26px -6px var(--violet);
+}
+html[data-cursor="link"] .cur-ring::after { opacity: 0; }
+html.cursor-down .cur-ring::before { transform: scale(0.8); }
 
 /* ── Disable selection (kept from the original site) ─────────────────────── */
 * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

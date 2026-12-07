@@ -18,6 +18,9 @@ const app = (
 
 // The production build pre-renders the page into index.html (scripts/prerender.js),
 // so the content is visible before JS loads. Hydrate it if present.
+// Boot loader (public/index.html) fades itself out via CSS at ~1.6s; drop the node afterwards.
+setTimeout(() => document.getElementById("boot")?.remove(), 2200);
+
 if (container.hasChildNodes() && container.firstElementChild?.tagName !== "NOSCRIPT") {
   ReactDOM.hydrateRoot(container, app);
 } else {

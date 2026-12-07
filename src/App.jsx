@@ -783,6 +783,62 @@ function StatusBar() {
   );
 }
 
+// ── VS CODE CURSOR ────────────────────────────────────────────────────────────
+
+const TEXT_SEL = "p, h1, h2, h3, h4, li, pre, code, blockquote";
+const LINK_SEL = "a, button, [role='tab'], label, input, textarea, select";
+
+/** Editor-style cursor: caret + trailing ring. Mouse devices only, no React re-renders. */
+function CodeCursor() {
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || reducedMotion()) return;
+    const root = document.documentElement;
+    root.classList.add("has-cursor");
+    let mx = -100, my = -100, rx = -100, ry = -100, raf = 0, mode = "";
+
+    const loop = () => {
+      rx += (mx - rx) * 0.2;
+      ry += (my - ry) * 0.2;
+      dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      ringRef.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      raf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.2 ? requestAnimationFrame(loop) : 0;
+    };
+    const onMove = (e) => {
+      mx = e.clientX; my = e.clientY;
+      const t = e.target;
+      const next = t.closest?.(LINK_SEL) ? "link" : t.closest?.(TEXT_SEL) ? "text" : "";
+      if (next !== mode) { mode = next; root.dataset.cursor = mode; }
+      root.classList.add("cursor-on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const onLeave = () => root.classList.remove("cursor-on");
+    const onDown = () => root.classList.add("cursor-down");
+    const onUp = () => root.classList.remove("cursor-down");
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("mouseup", onUp);
+    return () => {
+      cancelAnimationFrame(raf);
+      root.classList.remove("has-cursor", "cursor-on", "cursor-down");
+      delete root.dataset.cursor;
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mouseup", onUp);
+    };
+  }, []);
+  return (
+    <>
+      <div ref={ringRef} className="cur-ring" aria-hidden="true" />
+      <div ref={dotRef} className="cur-dot" aria-hidden="true" />
+    </>
+  );
+}
+
 // ── APP ROOT ──────────────────────────────────────────────────────────────────
 
 export default function App() {
@@ -807,6 +863,7 @@ export default function App() {
       </main>
       <Footer />
       <StatusBar />
+      <CodeCursor />
     </>
   );
 }
