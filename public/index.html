@@ -2,16 +2,103 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a0a" />
-    <meta name="description" content="Sayali Thombare - Full Stack Developer Portfolio" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <title>Sayali Thombare | Full Stack Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sayali Thombare | Full Stack Web Developer (PHP, Laravel, MySQL) · Navi Mumbai</title>
+    <meta name="description" content="Sayali Thombare is a Full Stack Web Developer in Navi Mumbai with 2+ years building live PHP, Laravel 9–12 and MySQL applications: a real estate CRM, channel partner portal, HRMS, healthcare request system, bilingual social portal and company websites." />
+    <meta name="keywords" content="Sayali Thombare, Full Stack Developer, Laravel Developer, PHP Developer, MySQL, Tailwind CSS, Alpine.js, Navi Mumbai, Mumbai, Web Developer Portfolio, Real Estate CRM, HRMS" />
+    <meta name="author" content="Sayali Thombare" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://sayali-jt.netlify.app/" />
+
+    <!-- Icons & PWA -->
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Sayali Thombare" />
+    <meta property="og:title" content="Sayali Thombare | Full Stack Web Developer" />
+    <meta property="og:description" content="PHP · Laravel · MySQL developer with 8 live projects: real estate CRM, partner portal, HRMS, healthcare system, social portal and company websites." />
+    <meta property="og:url" content="https://sayali-jt.netlify.app/" />
+    <meta property="og:image" content="https://sayali-jt.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sayali Thombare, Full Stack Web Developer" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="profile:first_name" content="Sayali" />
+    <meta property="profile:last_name" content="Thombare" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sayali Thombare | Full Stack Web Developer" />
+    <meta name="twitter:description" content="PHP · Laravel · MySQL developer with 8 live projects." />
+    <meta name="twitter:image" content="https://sayali-jt.netlify.app/og-image.jpg" />
+
+    <!-- Performance: fonts are self-hosted; critical ones preloaded below -->
+    <!-- Critical fonts: preloaded so the hero renders in its final font (no layout shift) -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/jetbrains-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face{font-family:"Plus Jakarta Sans Variable";font-style:normal;font-display:swap;font-weight:200 800;src:url(%PUBLIC_URL%/fonts/plus-jakarta-sans-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:700;src:url(%PUBLIC_URL%/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      html,body{background:#070b14;color:#f1f5f9}
+    </style>
+    <noscript><style>.reveal,.tiles .tile{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://sayali-jt.netlify.app/#person",
+            "name": "Sayali Thombare",
+            "alternateName": "Sayali Jayvant Thombare",
+            "jobTitle": "Full Stack Web Developer",
+            "url": "https://sayali-jt.netlify.app/",
+            "image": "https://sayali-jt.netlify.app/og-image.jpg",
+            "email": "mailto:thombare.sayali16@gmail.com",
+            "address": { "@type": "PostalAddress", "addressLocality": "Navi Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+            "worksFor": { "@type": "Organization", "name": "Wise Realty", "url": "https://wiserealty.in/" },
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Pillai HOC College of Engineering & Technology, Rasayani" },
+            "knowsAbout": ["PHP", "Laravel", "MySQL", "Redis", "REST APIs", "Tailwind CSS", "Alpine.js", "Bootstrap", "JavaScript", "jQuery", "AWS S3", "WhatsApp Cloud API", "Git"],
+            "sameAs": ["https://www.linkedin.com/in/sayali-thombare-j3002/", "https://github.com/Sayali-JT0003"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://sayali-jt.netlify.app/#website",
+            "url": "https://sayali-jt.netlify.app/",
+            "name": "Sayali Thombare | Portfolio",
+            "inLanguage": "en",
+            "author": { "@id": "https://sayali-jt.netlify.app/#person" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static fallback content: readable by crawlers and no-JS visitors; React replaces it on load. -->
+      <noscript>
+        <main style="max-width:760px;margin:0 auto;padding:3rem 1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+          <h1>Sayali Thombare: Full Stack Web Developer</h1>
+          <p>Full stack web developer in Navi Mumbai with 2+ years of hands-on experience building business web applications in PHP, Laravel (9–12) and MySQL.</p>
+          <h2>Projects</h2>
+          <ul>
+            <li><a href="https://dibavision.in/">DiBa Vision</a>: bilingual social portal for jobs, business &amp; government schemes (Laravel 12, Tailwind CSS 4, Alpine.js, WhatsApp Cloud API, PWA).</li>
+            <li><a href="https://crm.wisehome.in/">Wise Home CRM</a>: real estate sales &amp; marketing platform.</li>
+            <li><a href="https://partnerclub.wisehome.in/">Wise Partner Club</a>: channel partner booking &amp; commission portal.</li>
+            <li><a href="https://wise.panvelcity.in/">Wise Realty HRMS &amp; PMS</a>: HRMS, PMS &amp; society document portal.</li>
+            <li><a href="https://e4upap.saarathiprojects.com/">Saarathi Healthcare</a>: Eylea vial request system.</li>
+            <li><a href="https://wisehome.in/">Wise Home</a>, <a href="https://wiserealty.in/">Wise Realty</a> and <a href="https://devise.co.in/">Devise Design</a> company websites.</li>
+          </ul>
+          <h2>Contact</h2>
+          <p><a href="mailto:thombare.sayali16@gmail.com">thombare.sayali16@gmail.com</a> · <a href="https://www.linkedin.com/in/sayali-thombare-j3002/">LinkedIn</a> · <a href="https://github.com/Sayali-JT0003">GitHub</a></p>
+        </main>
+      </noscript>
+    </div>
   </body>
 </html>
